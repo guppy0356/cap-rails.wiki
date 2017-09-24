@@ -113,6 +113,14 @@ $ sudo su - postgres
 $ create role AWESOME_USER with createdb login password 'AWESOME_PW';
 ```
 
+- データベースを作成
+```
+$ sudo su - postgres
+$ psql
+postgres=# create database cap_rails_production owner rails;
+CREATE DATABASE
+```
+
 ### クライアント側でやったこと
 - railsアプリ作成
 ```

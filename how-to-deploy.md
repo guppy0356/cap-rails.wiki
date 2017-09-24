@@ -108,11 +108,18 @@ set httpd port 2812 and
 $ sudo apt-get install postgresql postgresql-contrib libpq-dev
 ```
 
+- Postgresql設定（/etc/postgresql/9.5/main/pg_hba.conf）
+```
+local   all             postgres                                md5
+```
+
 - Postgresqlユーザーを追加
 ```
 $ sudo su - postgres
 $ psql
 postgres=# create role AWESOME_USER with createdb login password 'AWESOME_PW';
+postgres=# \q
+$ psql -U rails -h localhost -d cap_rails_production # access test
 ```
 
 - データベースを作成
@@ -120,11 +127,6 @@ postgres=# create role AWESOME_USER with createdb login password 'AWESOME_PW';
 $ sudo su - postgres
 $ psql
 postgres=# create database cap_rails_production owner AWESOME_USER;
-```
-
-- Postgresql設定（/etc/postgresql/9.5/main/pg_hba.conf）
-```
-local   all             postgres                                md5
 ```
 
 ### クライアント側でやったこと

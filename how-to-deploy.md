@@ -103,6 +103,16 @@ set httpd port 2812 and
     allow admin:monit      # require user 'admin' with password 'monit'
 ```
 
+- Postgreslインストール
+```
+```
+
+- Postgresqlユーザーを追加
+```
+$ sudo su - postgres
+$ create role AWESOME_USER with createdb login password 'AWESOME_PW';
+```
+
 ### クライアント側でやったこと
 - railsアプリ作成
 ```

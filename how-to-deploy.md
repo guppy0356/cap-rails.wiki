@@ -105,6 +105,7 @@ set httpd port 2812 and
 
 - Postgreslインストール
 ```
+$ sudo apt-get install postgresql postgresql-contrib libpq-dev
 ```
 
 - Postgresqlユーザーを追加
@@ -117,7 +118,7 @@ $ create role AWESOME_USER with createdb login password 'AWESOME_PW';
 ```
 $ sudo su - postgres
 $ psql
-postgres=# create database cap_rails_production owner rails;
+postgres=# create database cap_rails_production owner AWESOME_USER;
 CREATE DATABASE
 ```
 

@@ -119,7 +119,7 @@ $ sudo su - postgres
 $ psql
 postgres=# create role AWESOME_USER with createdb login password 'AWESOME_PW';
 postgres=# \q
-$ psql -U rails -h localhost -d cap_rails_production # access test
+$ psql -U AWESOME_USER -h localhost -d cap_rails_production # access test
 ```
 
 - データベースを作成

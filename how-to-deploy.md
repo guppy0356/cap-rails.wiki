@@ -6,42 +6,109 @@
 - Rails 4.2.9
 
 ### サーバー側でやったこと
-1. deployユーザー追加
-```bash
+- deployユーザー追加
+```
 $ adduser deploy
 ```
-1. SSH設定変更
-```bash
+- SSH設定変更
+```
 $ vi /etc/ssh/sshd_config
 PermitRootLogin no # prevent root login
-Port 22 -> 2123 # change port number
-$ /etc/init.d/ssh restart
+Port 2123 # change port number
+$ /etc/init.d/ssh restart # restart ssh daemon
 ```
-1. 接続確認（ローカル）
-```bash
+- 接続確認（ローカル）
+```
 $ ssh -p 2123 deploy@awesome.server.ip.address
 ```
-1. deployユーザーをsuderにする
-```bash
+- deployユーザーをsuderにする
+```
 $ visudo
 deploy   ALL=NOPASSWD: ALL
 ```
-1. apt-get update & apt-get upgrade
+- apt-get update & apt-get upgrade
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
 ```
-1. cURL、git、Nginxインストール
+- Nginxインストール
 ```
-sudo apt-get install curl git-core nginx -y
+$ sudo apt-get install curl git-core nginx -y
+$ /etc/init.d/nginx status # ckeck activation
+$ sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.cpy # copy config file
+```
+- Nginx設定
+```
+upstream puma {
+  server unix:///var/www/rails/cap-rails/shared/tmp/sockets/cap-rails-puma.sock;
+}
+
+server {
+  listen 80 default_server deferred;
+
+  root /var/www/rails/cap-rails/current/public;
+
+  access_log /var/www/rails/cap-rails/current/log/nginx.access.log;
+  error_log /var/www/rails/cap-rails/current/log/nginx.error.log info;
+
+  location ^~ /assets/ {
+    gzip_static on;
+    expires max;
+    add_header Cache-Control public;
+  }
+
+  try_files $uri/index.html $uri @puma;
+  location @puma {
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header Host $http_host;
+    proxy_redirect off;
+
+    proxy_pass http://puma;
+  }
+
+  error_page 500 502 503 504 /500.html;
+  client_max_body_size 10M;
+  keepalive_timeout 10;
+}
+```
+
+- GPG鍵インストール
+```
+$ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
+```
+- RVMインストール＆必要パッケージインストール
+```
+$ curl -sSL https://get.rvm.io | bash -s stable # plz relogin afeter install for loading .bashrc
+$ rvm requirements
+```
+- デプロイ先のディレクトリを追加
+```
+$ sudo mkdir rails
+$ sudo chown deploy:deploy rails
+```
+- Bundlerインストール
+```
+$ rvm gemset use cap-rails
+$ gem install bundler
+```
+- Monitインストール
+```
+$ sudo apt-get install -y monit
+```
+- Monitの設定を追加
+```
+set httpd port 2812 and
+    use address localhost  # only accept connection from localhost
+    allow localhost        # allow localhost to connect to the server and
+    allow admin:monit      # require user 'admin' with password 'monit'
 ```
 
 ### クライアント側でやったこと
-1. railsアプリ作成
+- railsアプリ作成
 ```
 $ rails new cap-rails
 ```
-1. Gemfile変更 [a8abd44](https://github.com/guppy0356/cap-rails/commit/a8abd4461dd47a508478441251545b94a926044a)
+- Gemfile変更 [a8abd44](https://github.com/guppy0356/cap-rails/commit/a8abd4461dd47a508478441251545b94a926044a)
 ``` ruby
 group :development do
   gem "capistrano", "~> 3.9", require: false
@@ -52,14 +119,11 @@ group :development do
 end
 gem 'puma'
 ```
-1. capistrano設定 [8f6be53](https://github.com/guppy0356/cap-rails/commit/8f6be53129d54eaf7dd3cee12113fdc9d8de98b6),
-  1. Capfile [5119ff3](https://github.com/guppy0356/cap-rails/commit/5119ff357717c3f64e9bad0aa888264fd7c668e7)
-  ```ruby
-  require 'capistrano/rails'
-  require 'capistrano/bundler'
-  require 'capistrano/rvm'
-  require 'capistrano/puma'
-  ```
+- capistrano設定 [8f6be53](https://github.com/guppy0356/cap-rails/commit/8f6be53129d54eaf7dd3cee12113fdc9d8de98b6)
+- Capfile [5119ff3](https://github.com/guppy0356/cap-rails/commit/5119ff357717c3f64e9bad0aa888264fd7c668e7), [3fc3fec]()
+- config/deploy.rb [347699c](), [fcbb8d6](), [753f3df](), [7cde083]()
+- therubyracerをインストール [cf3a343]()
 
 ### 参考にしたサイト
-1. [Deploying a Rails App on Ubuntu 14.04 with Capistrano, Nginx, and Puma](https://www.digitalocean.com/community/tutorials/deploying-a-rails-app-on-ubuntu-14-04-with-capistrano-nginx-and-puma)
+- [Deploying a Rails App on Ubuntu 14.04 with Capistrano, Nginx, and Puma](https://www.digitalocean.com/community/tutorials/deploying-a-rails-app-on-ubuntu-14-04-with-capistrano-nginx-and-puma)
+- [Capistrano 3.x で GitHub（プライベートリポジトリ）からソースコードを取得する3種類の方法について](http://qiita.com/ryshinoz/items/cc3a526c92bf79d3bfe3#http-authentication)

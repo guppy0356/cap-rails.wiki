@@ -122,6 +122,11 @@ $ psql
 postgres=# create database cap_rails_production owner AWESOME_USER;
 ```
 
+- Postgresql設定（/etc/postgresql/9.5/main/pg_hba.conf）
+```
+local   all             postgres                                md5
+```
+
 ### クライアント側でやったこと
 - railsアプリ作成
 ```

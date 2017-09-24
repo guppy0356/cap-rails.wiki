@@ -111,7 +111,8 @@ $ sudo apt-get install postgresql postgresql-contrib libpq-dev
 - Postgresqlユーザーを追加
 ```
 $ sudo su - postgres
-$ create role AWESOME_USER with createdb login password 'AWESOME_PW';
+$ psql
+postgres=# create role AWESOME_USER with createdb login password 'AWESOME_PW';
 ```
 
 - データベースを作成
@@ -119,7 +120,6 @@ $ create role AWESOME_USER with createdb login password 'AWESOME_PW';
 $ sudo su - postgres
 $ psql
 postgres=# create database cap_rails_production owner AWESOME_USER;
-CREATE DATABASE
 ```
 
 ### クライアント側でやったこと

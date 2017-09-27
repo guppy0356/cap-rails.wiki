@@ -99,7 +99,7 @@ $ sudo apt-get install -y monit
 ```
 $ sudo vi /etc/monit/monitrc
 
-#set httpd port 2812 and
+set httpd port 2812 and
     use address localhost  # only accept connection from localhost
     allow localhost        # allow localhost to connect to the server and
     allow admin:monit      # require user 'admin' with password 'monit'

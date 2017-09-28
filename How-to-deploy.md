@@ -35,7 +35,7 @@ $ sudo apt-get upgrade
 ```
 $ sudo apt-get install curl git-core nginx -y
 $ /etc/init.d/nginx status # ckeck activation
-$ sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.cpy # copy config file
+$ sudo cp -p /etc/nginx/nginx.conf /etc/nginx/nginx.conf.cpy # copy config file
 ```
 - Nginx設定（/etc/nginx/sites-available/default）
 ```

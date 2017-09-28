@@ -151,6 +151,7 @@ gem 'puma'
 - Capfile [5119ff3](https://github.com/guppy0356/cap-rails/commit/5119ff357717c3f64e9bad0aa888264fd7c668e7), [3fc3fec]()
 - config/deploy.rb [347699c](), [fcbb8d6](), [753f3df](), [7cde083]()
 - therubyracerをインストール [cf3a343]()
+- secret_key_baseの設定（config/secrets.yml)
 
 ### 参考にしたサイト
 - [Deploying a Rails App on Ubuntu 14.04 with Capistrano, Nginx, and Puma](https://www.digitalocean.com/community/tutorials/deploying-a-rails-app-on-ubuntu-14-04-with-capistrano-nginx-and-puma)

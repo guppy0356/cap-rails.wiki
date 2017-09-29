@@ -157,3 +157,6 @@ gem 'puma'
 - [Deploying a Rails App on Ubuntu 14.04 with Capistrano, Nginx, and Puma](https://www.digitalocean.com/community/tutorials/deploying-a-rails-app-on-ubuntu-14-04-with-capistrano-nginx-and-puma)
 - [Capistrano 3.x で GitHub（プライベートリポジトリ）からソースコードを取得する3種類の方法について](http://qiita.com/ryshinoz/items/cc3a526c92bf79d3bfe3#http-authentication)
 - [CapistranoがセットするCapfileやdeploy.rbで使える変数](http://blog.44uk.net/2012/04/06/capistrano-variables/)
+
+https://github.com/capistrano/rails/blob/master/lib/capistrano/tasks/assets.rake#L21
+http://capistranorb.com/documentation/getting-started/flow/

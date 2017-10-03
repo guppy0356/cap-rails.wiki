@@ -83,6 +83,7 @@ $ rvm requirements
 ```
 - デプロイ先のディレクトリを追加
 ```
+# /var/www
 $ sudo mkdir rails
 $ sudo chown deploy:deploy rails
 ```

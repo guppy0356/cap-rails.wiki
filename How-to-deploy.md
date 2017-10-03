@@ -89,6 +89,7 @@ $ sudo chown deploy:deploy rails
 ```
 - Bundlerインストール
 ```
+$ rvm gemset create cap-rails
 $ rvm gemset use cap-rails
 $ gem install bundler
 ```

@@ -150,9 +150,9 @@ end
 gem 'puma'
 ```
 - capistrano設定 [8f6be53](https://github.com/guppy0356/cap-rails/commit/8f6be53129d54eaf7dd3cee12113fdc9d8de98b6)
-- Capfile [5119ff3](https://github.com/guppy0356/cap-rails/commit/5119ff357717c3f64e9bad0aa888264fd7c668e7), [3fc3fec]()
-- config/deploy.rb [347699c](), [fcbb8d6](), [753f3df](), [7cde083]()
-- therubyracerをインストール [cf3a343]()
+- Capfile [5119ff3](https://github.com/guppy0356/cap-rails/commit/5119ff357717c3f64e9bad0aa888264fd7c668e7), [3fc3fec](https://github.com/guppy0356/cap-rails/commit/3fc3fec)
+- config/deploy.rb [347699c](https://github.com/guppy0356/cap-rails/commit/347699c), [fcbb8d6](https://github.com/guppy0356/cap-rails/commit/fcbb8d6), [753f3df](https://github.com/guppy0356/cap-rails/commit/753f3df), [7cde083](https://github.com/guppy0356/cap-rails/commit/7cde083)
+- therubyracerをインストール [cf3a343](https://github.com/guppy0356/cap-rails/commit/cf3a343)
 - secret_key_baseの設定（config/secrets.yml)
 
 ### 参考にしたサイト
